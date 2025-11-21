@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf7f9;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 430px;
+      margin: auto;
+      background: #71b8d4;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-control {
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      margin-top: 5px;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      display: none;
+    }
+
+    #successMsg {
+      color: green;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+      margin-top: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056d2;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+      <div class="form-control">
+        <label>Name</label>
+        <input type="text" id="name" />
+        <p class="error" id="nameError">Name must be at least 3 characters.</p>
+      </div>
+
+      <div class="form-control">
+        <label>Email</label>
+        <input type="text" id="email" />
+        <p class="error" id="emailError">Enter a valid email address.</p>
+      </div>
+
+      <div class="form-control">
+        <label>Message</label>
+        <textarea id="message" rows="5"></textarea>
+        <p class="error" id="messageError">Message must be at least 10 characters.</p>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p id="successMsg">Form submitted successfully!</p>
+  </div>
+
+
+  <script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      // Inputs
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("message").value.trim();
+
+      // Error elements
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const msgError = document.getElementById("messageError");
+      const successMsg = document.getElementById("successMsg");
+
+      // Name validation
+      if (name.length < 3) {
+        nameError.style.display = "block";
+        valid = false;
+      } else {
+        nameError.style.display = "none";
+      }
+
+      // Email validation (simple regex)
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        emailError.style.display = "block";
+        valid = false;
+      } else {
+        emailError.style.display = "none";
+      }
+
+      // Message validation
+      if (msg.length < 10) {
+        msgError.style.display = "block";
+        valid = false;
+      } else {
+        msgError.style.display = "none";
+      }
+
+      // If all fields valid
+      if (valid) {
+        successMsg.style.display = "block";
+
+        // Clear fields
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("message").value = "";
+
+        // Hide success after 3 seconds
+        setTimeout(() => {
+          successMsg.style.display = "none";
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
